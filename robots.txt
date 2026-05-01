@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blog.rcchen.dpdns.org/aiScript/sitemap.xml

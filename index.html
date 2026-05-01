@@ -11,6 +11,18 @@
     <meta property="og:description" content="0基础一键生成爆款短视频脚本，带货/探店/口播/剧情全适配，轻松拿流量">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_CN">
+    <meta property="og:url" content="https://blog.rcchen.dpdns.org/aiScript/">
+    <meta property="og:image" content="https://blog.rcchen.dpdns.org/aiScript/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Script AI - 短视频脚本一键生成工具">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Script AI - 全赛道短视频脚本一键生成工具">
+    <meta name="twitter:description" content="0基础一键生成爆款短视频脚本，带货/探店/口播/剧情全适配，轻松拿流量">
+    <meta name="twitter:image" content="https://blog.rcchen.dpdns.org/aiScript/og-image.png">
+    <link rel="canonical" href="https://blog.rcchen.dpdns.org/aiScript/">
+    <link rel="alternate" hreflang="zh-CN" href="https://blog.rcchen.dpdns.org/aiScript/">
+    <meta name="keywords" content="Script AI,短视频脚本,抖音脚本,视频号脚本,快手脚本,AI写脚本,带货脚本,探店脚本,口播脚本">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta name="theme-color" content="#0070F3">
@@ -203,6 +215,40 @@
             line-height: 1.7;
         }
 
+        /* FAQ（SEO / 生成式检索友好） */
+        .faq {
+            background: var(--bg);
+            padding: 72px 0 56px;
+        }
+
+        .faq-list {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 22px 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .faq-item p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
         /* 订阅区域 */
         .subscribe {
             text-align: center;
@@ -274,8 +320,77 @@
             .feature-grid, .pain-grid {
                 grid-template-columns: 1fr;
             }
+
+            .faq {
+                padding: 48px 0 40px;
+            }
         }
     </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Script AI",
+      "url": "https://blog.rcchen.dpdns.org/aiScript/",
+      "inLanguage": "zh-CN",
+      "description": "专业AI短视频脚本生成工具，适配抖音、视频号、快手全赛道，一键生成分镜、台词与引流话术。"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Script AI",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://blog.rcchen.dpdns.org/aiScript/",
+      "description": "面向抖音、视频号、快手的短视频脚本生成工具，覆盖口播、带货、探店、剧情等赛道，支持分镜、台词与引流话术结构。当前开放 Waitlist 内测申请。",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY",
+        "description": "内测阶段通过页面登记邮箱；正式版计划含免费额度与会员方案，以产品上线公告为准。"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Script AI 是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Script AI 是一款面向短视频创作者的脚本生成工具，针对抖音、视频号、快手等平台场景，帮助你快速产出带结构的分镜提示、台词文案和引流话术，降低写脚本与磨合时间。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持哪些平台或内容类型？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "产品定位覆盖抖音、视频号、快手等短视频生态，内容类型包括口播、带货、探店、剧情、科普与品牌宣传等常见赛道；具体能力与模板以正式版功能为准。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "现在可以使用吗？如何参加内测？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "当前可通过官网页面提交邮箱加入 Waitlist；产品上线或内测开放时，会通过你留下的邮箱通知。页面域名稳定地址为 https://blog.rcchen.dpdns.org/aiScript/ "
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "和直接用通用大模型写脚本有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Script AI 强调短视频脚本的结构与平台表达习惯（如开场钩子、镜头提示、节奏与引流话术），而非泛泛长文；产品是面向该场景的专用工具形态，与单次对话式通用模型在产出格式与使用流程上不同。"
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body>
     <!-- 导航栏 -->
@@ -336,6 +451,31 @@
                 <div class="feature-card">
                     <h3>低成本高性价比，全人群覆盖</h3>
                     <p>单条短视频脚本生成成本不到0.01元，比人工写手定制便宜99%。基础版每天免费生成3条，会员月付19.9元不限次生成，企业版支持批量生成、自定义专属模板，适配矩阵账号批量创作。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 常见问题（结构化问答利于搜索与 AI 摘要） -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title">常见问题</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>Script AI 是什么？</h3>
+                    <p>Script AI 是一款面向短视频创作者的脚本生成工具，针对抖音、视频号、快手等平台场景，帮助你快速产出带结构的分镜提示、台词文案和引流话术，降低写脚本与磨合时间。</p>
+                </div>
+                <div class="faq-item">
+                    <h3>支持哪些平台或内容类型？</h3>
+                    <p>产品定位覆盖抖音、视频号、快手等短视频生态，内容类型包括口播、带货、探店、剧情、科普与品牌宣传等常见赛道；具体能力与模板以正式版功能为准。</p>
+                </div>
+                <div class="faq-item">
+                    <h3>现在可以使用吗？如何参加内测？</h3>
+                    <p>当前可通过本页下方提交邮箱加入 Waitlist；产品上线或内测开放时，会通过邮件通知。本站稳定地址为：<strong>https://blog.rcchen.dpdns.org/aiScript/</strong></p>
+                </div>
+                <div class="faq-item">
+                    <h3>和直接用通用大模型写脚本有什么区别？</h3>
+                    <p>Script AI 强调短视频脚本的结构与平台表达习惯（如开场钩子、镜头提示、节奏与引流话术），以专用工具形态交付；与仅在对话里生成长段文字相比，更贴近「照着拍」的脚本工作流。</p>
                 </div>
             </div>
         </div>
