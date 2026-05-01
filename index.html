@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO 核心标签 -->
-    <title>脚本闪AI - 抖音/视频号/快手全赛道短视频脚本一键生成工具</title>
+    <title>Script AI - 抖音/视频号/快手全赛道短视频脚本一键生成工具</title>
     <meta name="description" content="专业AI短视频脚本生成工具，适配带货、探店、口播、剧情全赛道，一键生成带分镜、台词、引流话术的完整脚本，0基础直接开拍，免费试用，轻松出爆款！">
     <!-- Open Graph 社交标签 -->
-    <meta property="og:title" content="脚本闪AI - 全赛道短视频脚本一键生成工具">
+    <meta property="og:title" content="Script AI - 全赛道短视频脚本一键生成工具">
     <meta property="og:description" content="0基础一键生成爆款短视频脚本，带货/探店/口播/剧情全适配，轻松拿流量">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_CN">
@@ -277,7 +277,7 @@
     <!-- 导航栏 -->
     <nav class="navbar">
         <div class="container nav-content">
-            <a href="#" class="logo">脚本闪AI</a>
+            <a href="#" class="logo">Script AI</a>
             <button class="nav-btn" onclick="scrollToSubscribe()">抢先内测</button>
         </div>
     </nav>
@@ -343,7 +343,7 @@
             <h2 class="section-title">抢先获取内测资格</h2>
             <p class="subscribe-desc">输入你的邮箱，产品上线第一时间通知你，免费解锁全部功能，优先体验全赛道脚本生成</p>
             <form class="subscribe-form" onsubmit="handleSubmit(event)">
-                <input type="email" class="subscribe-input" placeholder="请输入你的邮箱" required>
+                <input type="email" name="email" class="subscribe-input" placeholder="请输入你的邮箱" required autocomplete="email">
                 <button type="submit" class="subscribe-btn">立即加入</button>
             </form>
         </div>
@@ -352,21 +352,63 @@
     <!-- 页脚 -->
     <footer class="footer">
         <div class="container">
-            <p>© 2025 脚本闪AI - 全赛道短视频脚本生成工具 | 独立开发者出品</p>
+            <p>© 2025 Script AI - 全赛道短视频脚本生成工具 | 独立开发者出品</p>
         </div>
     </footer>
 
     <script>
-        // 滚动到订阅区域
+        // 在 https://web3forms.com 免费注册，把收到的 Access Key 粘贴到下面（邮件会发到你在该网站填的收件邮箱）
+        const WEB3FORMS_ACCESS_KEY = 'f08b6989-a925-477b-8a99-7c5a7b752830';
+
         function scrollToSubscribe() {
             document.getElementById('subscribe').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // 表单提交处理
-        function handleSubmit(e) {
+        async function handleSubmit(e) {
             e.preventDefault();
-            alert('恭喜你！已成功加入等待列表，产品上线第一时间通知你~');
-            e.target.reset();
+            const form = e.target;
+            const emailInput = form.querySelector('input[name="email"]');
+            const email = (emailInput && emailInput.value) ? emailInput.value.trim() : '';
+            const btn = form.querySelector('button[type="submit"]');
+
+            if (!WEB3FORMS_ACCESS_KEY) {
+                alert('网站尚未配置邮件转发：请打开 index.html，在 WEB3FORMS_ACCESS_KEY 处填入你在 https://web3forms.com 获取的 Access Key。');
+                return;
+            }
+
+            const prevText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = '提交中…';
+
+            try {
+                const res = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        access_key: WEB3FORMS_ACCESS_KEY,
+                        subject: '[Script AI] Waitlist 新邮箱',
+                        from_name: 'Waitlist 访客',
+                        email: email,
+                        replyto: email,
+                        message:
+                            '有人通过 Script AI 落地页申请加入等待列表。\n\n' +
+                            '邮箱：' + email + '\n' +
+                            '时间：' + new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })
+                    })
+                });
+                const data = await res.json().catch(function () { return {}; });
+                if (data.success) {
+                    alert('恭喜你！已成功加入等待列表，产品上线第一时间通知你~');
+                    form.reset();
+                } else {
+                    throw new Error(data.message || '服务器未确认提交成功');
+                }
+            } catch (err) {
+                alert('提交失败，请检查网络后重试。\n' + (err.message || ''));
+            } finally {
+                btn.disabled = false;
+                btn.textContent = prevText;
+            }
         }
     </script>
 </body>

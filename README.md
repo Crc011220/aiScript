@@ -1,1 +1,1 @@
-# aiScript
+# Script AI
