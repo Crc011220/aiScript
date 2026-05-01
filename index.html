@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO 核心标签 -->
+    <title>脚本闪AI - 抖音/视频号/快手全赛道短视频脚本一键生成工具</title>
+    <meta name="description" content="专业AI短视频脚本生成工具，适配带货、探店、口播、剧情全赛道，一键生成带分镜、台词、引流话术的完整脚本，0基础直接开拍，免费试用，轻松出爆款！">
+    <!-- Open Graph 社交标签 -->
+    <meta property="og:title" content="脚本闪AI - 全赛道短视频脚本一键生成工具">
+    <meta property="og:description" content="0基础一键生成爆款短视频脚本，带货/探店/口播/剧情全适配，轻松拿流量">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <style>
+        /* 全局重置 & 基础样式 无外部依赖 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --primary: #0070F3;
+            --primary-hover: #0051cc;
+            --text: #111827;
+            --text-secondary: #6B7280;
+            --bg: #FFFFFF;
+            --bg-light: #F9FAFB;
+            --border: #E5E7EB;
+            --radius: 8px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* 布局容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            height: 70px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        /* 区块通用样式 */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            line-height: 1.3;
+        }
+
+        /* Hero 区域 */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: var(--bg-light);
+            border-radius: 16px;
+            margin: 20px auto;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-sub {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            padding: 14px 32px;
+            font-size: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .hero-cta:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* 痛点区域 */
+        .pain-points {
+            background: var(--bg);
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .pain-card {
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .pain-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .pain-card p {
+            color: var(--text-secondary);
+        }
+
+        /* 核心功能区域 */
+        .features {
+            background: var(--bg-light);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            padding: 32px 24px;
+            background: var(--bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* 订阅区域 */
+        .subscribe {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .subscribe-desc {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .subscribe-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 8px;
+        }
+
+        .subscribe-input {
+            flex: 1;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 16px;
+            outline: none;
+        }
+
+        .subscribe-input:focus {
+            border-color: var(--primary);
+        }
+
+        .subscribe-btn {
+            padding: 14px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 30px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .subscribe-form {
+                flex-direction: column;
+                padding: 0 20px;
+            }
+
+            .feature-grid, .pain-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">脚本闪AI</a>
+            <button class="nav-btn" onclick="scrollToSubscribe()">抢先内测</button>
+        </div>
+    </nav>
+
+    <!-- Hero 主视觉区 -->
+    <div class="container">
+        <section class="hero">
+            <h1>做短视频不卡壳，AI一键出爆款脚本</h1>
+            <p class="hero-sub">口播/带货/探店/剧情全适配，新手也能直接开拍，轻松拿流量</p>
+            <button class="hero-cta" onclick="scrollToSubscribe()">加入Waitlist，抢先体验</button>
+        </section>
+    </div>
+
+    <!-- 痛点共鸣区 -->
+    <section class="pain-points">
+        <div class="container">
+            <h2 class="section-title">你是否也被这些问题困扰？</h2>
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <h3>短视频新手</h3>
+                    <p>想做账号却不会写脚本，不知道开场怎么抓眼球、流程怎么排、结尾怎么引流，对着镜头全程尬拍，发出去没人看？</p>
+                </div>
+                <div class="pain-card">
+                    <h3>带货博主</h3>
+                    <p>带货脚本没逻辑、卖点讲不透、话术不抓客，视频播放低、转化差，白白浪费拍摄时间和流量扶持？</p>
+                </div>
+                <div class="pain-card">
+                    <h3>探店达人</h3>
+                    <p>探店脚本千篇一律，不会设计镜头流程、不会自然植入种草点，拍十条火不了一条，涨粉慢、变现难？</p>
+                </div>
+                <div class="pain-card">
+                    <h3>企业自媒体</h3>
+                    <p>品牌宣传、知识科普短视频，专职写脚本成本高、出稿慢，跟不上日更节奏，错过流量窗口期？</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心功能区 -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">三大核心功能，解决脚本创作难题</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>全赛道专属AI模型，深谙平台流量逻辑</h3>
+                    <p>基于抖音、视频号、快手三大平台百万级爆款短视频脚本数据专项微调，告别通用AI的空洞话术。自动适配口播、带货、探店、剧情、科普、品牌宣传各大赛道，自带平台专属流量话术、镜头分镜提示、台词停顿节奏。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>一键生成完整脚本，0基础直接开拍</h3>
+                    <p>只需输入账号领域、核心主题/卖点、视频时长，选择对应赛道和风格，10秒自动生成完整分镜脚本——包含开场钩子、中段核心内容、镜头提示、台词文案、结尾引流话术，一次性给出3版不同风格，复制就能照着拍。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>低成本高性价比，全人群覆盖</h3>
+                    <p>单条短视频脚本生成成本不到0.01元，比人工写手定制便宜99%。基础版每天免费生成3条，会员月付19.9元不限次生成，企业版支持批量生成、自定义专属模板，适配矩阵账号批量创作。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 邮箱订阅区 -->
+    <section class="subscribe" id="subscribe">
+        <div class="container">
+            <h2 class="section-title">抢先获取内测资格</h2>
+            <p class="subscribe-desc">输入你的邮箱，产品上线第一时间通知你，免费解锁全部功能，优先体验全赛道脚本生成</p>
+            <form class="subscribe-form" onsubmit="handleSubmit(event)">
+                <input type="email" class="subscribe-input" placeholder="请输入你的邮箱" required>
+                <button type="submit" class="subscribe-btn">立即加入</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 脚本闪AI - 全赛道短视频脚本生成工具 | 独立开发者出品</p>
+        </div>
+    </footer>
+
+    <script>
+        // 滚动到订阅区域
+        function scrollToSubscribe() {
+            document.getElementById('subscribe').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 表单提交处理
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('恭喜你！已成功加入等待列表，产品上线第一时间通知你~');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
