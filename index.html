@@ -11,6 +11,9 @@
     <meta property="og:description" content="0基础一键生成爆款短视频脚本，带货/探店/口播/剧情全适配，轻松拿流量">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_CN">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <meta name="theme-color" content="#0070F3">
     <style>
         /* 全局重置 & 基础样式 无外部依赖 */
         * {
@@ -148,9 +151,10 @@
             background: var(--bg);
         }
 
+        /* 四个痛点固定 2×2，避免出现「三个一排 + 单独一个」 */
         .pain-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 24px;
         }
 
